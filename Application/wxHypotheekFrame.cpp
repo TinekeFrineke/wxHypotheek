@@ -3,6 +3,7 @@
 
 #include <wx/notebook.h>
 
+#include "Hypotheek/RcExtraAflossingen.h"
 #include "Hypotheek/RcInvoerDialog.h"
 #include "Hypotheek/RcLastenNatasjaDialog.h"
 #include "Hypotheek/RcOverviewDialog.h"
@@ -15,9 +16,11 @@ wxHypotheekFrame::wxHypotheekFrame()
 
     auto* tab1 = new RcInvoerDialog(notebook);
     auto* tab2 = new RcLastenNatasjaDialog(notebook);
-    auto* tab3 = new RcOverviewDialog(notebook);
+    auto* tab3 = new RcExtraAflossingen(notebook);
+    auto* tab4 = new RcOverviewDialog(notebook);
 
     notebook->AddPage(tab1, "Invoer");
     notebook->AddPage(tab2, "Lasten Natasja");
-    notebook->AddPage(tab3, "Overview");
+    notebook->AddPage(tab3, "Extra aflossingen");
+    notebook->AddPage(tab4, "Overview");
 }

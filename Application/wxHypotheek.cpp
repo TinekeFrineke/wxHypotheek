@@ -5,11 +5,18 @@
 
 #include "wxHypotheekFrame.h"
 
+wxHypotheek::wxHypotheek()
+    : m_frame(nullptr)
+{
+}
+
+wxHypotheek::~wxHypotheek()
+{
+}
+
 bool wxHypotheek::OnInit()
 {
-    //wxHypotheekFrame frame()
-    RcHypotheekDialog dlg(nullptr);  // your generated dialog
-    dlg.AddChild(new wxHypotheekFrame());
-    dlg.ShowModal();                 // blocks until closed
-    return false;                    // exit app afterwards
+    m_frame = new wxHypotheekFrame;
+    m_frame->Show();
+    return true;                    // exit app afterwards
 }
