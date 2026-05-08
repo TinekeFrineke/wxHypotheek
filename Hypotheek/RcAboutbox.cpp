@@ -9,15 +9,18 @@ RcAboutbox::RcAboutbox(wxWindow* parent)
     SetFont(wxFontInfo(8).FaceName("MS Shell Dlg"));
     SetClientSize(ConvertDialogToPixels(wxSize(170, 62)));
 
-    auto DUPoint = [this](int x, int y) { return ConvertDialogToPixels(wxPoint(x, y)); };
-    auto DUSize  = [this](int w, int h) { return ConvertDialogToPixels(wxSize(w, h)); };
-
-    // TODO: ICON "IDR_MAINFRAME" at 14,14
-    new wxStaticText(this, wxID_ANY, "Hypotheek, Version 1.0", DUPoint(42, 14), DUSize(114, 8));
-    new wxStaticText(this, wxID_ANY, "Copyright (C) 2023", DUPoint(42, 26), DUSize(114, 8));
+    auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
-        auto* btn = new wxButton(this, wxID_ANY, "OK", DUPoint(113, 41), DUSize(50, 14));
-        btn->SetDefault();
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    box->Add(new wxStaticText(this, wxID_ANY, "Hypotheek, Version 1.0"));
+    box->Add(new wxStaticText(this, wxID_ANY, "Copyright (C) 2023"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
     }
+    // TODO: CONTROL class ""
+    mainSizer->Add(new wxWindow(this, wxID_ANY));
+    SetSizerAndFit(mainSizer);
+    Layout();
 }
 

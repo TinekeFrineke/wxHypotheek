@@ -8,37 +8,83 @@ RcInvoerDialog::RcInvoerDialog(wxWindow* parent)
     SetFont(wxFontInfo(8).FaceName("MS Shell Dlg"));
     SetClientSize(ConvertDialogToPixels(wxSize(387, 348)));
 
-    auto DUPoint = [this](int x, int y) { return ConvertDialogToPixels(wxPoint(x, y)); };
-    auto DUSize  = [this](int w, int h) { return ConvertDialogToPixels(wxSize(w, h)); };
-
-    new wxStaticText(this, wxID_ANY, "Koopsom", DUPoint(13, 41), DUSize(30, 8));
-    new wxStaticBox(this, wxID_ANY, "&Kosten Koper", DUPoint(15, 61), DUSize(272, 126));
-    new wxStaticText(this, wxID_ANY, "Taxatie", DUPoint(22, 79), DUSize(25, 8));
-    new wxStaticText(this, wxID_ANY, "ING advies", DUPoint(22, 97), DUSize(36, 8));
-    new wxStaticText(this, wxID_ANY, "Rieks", DUPoint(22, 115), DUSize(18, 8));
-    new wxStaticText(this, wxID_ANY, "NHG", DUPoint(22, 133), DUSize(15, 8));
-    new wxStaticText(this, wxID_ANY, "Overig", DUPoint(22, 169), DUSize(22, 8));
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(159, 38), DUSize(110, 14), 0);
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(159, 131), DUSize(110, 14), 0);
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(159, 112), DUSize(110, 14), 0);
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(159, 93), DUSize(110, 14), 0);
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(160, 74), DUSize(110, 14), 0);
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(159, 167), DUSize(110, 14), 0);
-    new wxStaticText(this, wxID_ANY, "Totaal", DUPoint(15, 192), DUSize(21, 8));
-    new wxStaticText(this, wxID_ANY, "Eigen geld Natasja", DUPoint(15, 212), DUSize(86, 8));
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(160, 210), DUSize(110, 14), 0);
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(160, 190), DUSize(110, 14), wxTE_READONLY);
-    new wxStaticText(this, wxID_ANY, "Lenen van papa en mama", DUPoint(16, 230), DUSize(85, 8));
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(161, 228), DUSize(110, 14), wxTE_READONLY);
-    new wxStaticText(this, wxID_ANY, "Pand", DUPoint(15, 21), DUSize(17, 8));
-    new wxComboBox(this, wxID_ANY, wxEmptyString, DUPoint(158, 16), DUSize(110, 30));
+    auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
-        auto* btn = new wxButton(this, wxID_ANY, "Save", DUPoint(275, 15), DUSize(33, 14));
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Pand"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
     }
-    new wxStaticText(this, wxID_ANY, "Notaris", DUPoint(22, 151), DUSize(24, 8));
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(159, 149), DUSize(110, 14), 0);
     {
-        auto* btn = new wxButton(this, wxID_ANY, "Delete", DUPoint(312, 15), DUSize(33, 14));
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Koopsom"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
     }
+    {
+    auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "&Kosten Koper");
+    mainSizer->Add(sizer); 
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Taxatie"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "ING advies"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Rieks"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "NHG"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Notaris"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Overig"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    mainSizer->Add(sizer, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Totaal"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Eigen geld Natasja"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Lenen van papa en mama"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    SetSizerAndFit(mainSizer);
+    Layout();
 }
 

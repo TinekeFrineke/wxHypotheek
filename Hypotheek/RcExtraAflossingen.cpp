@@ -8,15 +8,17 @@ RcExtraAflossingen::RcExtraAflossingen(wxWindow* parent)
     SetFont(wxFontInfo(8).FaceName("MS Shell Dlg"));
     SetClientSize(ConvertDialogToPixels(wxSize(421, 368)));
 
-    auto DUPoint = [this](int x, int y) { return ConvertDialogToPixels(wxPoint(x, y)); };
-    auto DUSize  = [this](int w, int h) { return ConvertDialogToPixels(wxSize(w, h)); };
-
-    new wxListCtrl(this, wxID_ANY, DUPoint(7, 7), DUSize(356, 185), wxLC_REPORT | wxBORDER_SIMPLE);
+    auto* mainSizer = new wxBoxSizer(wxVERTICAL);
+    mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));
     {
-        auto* btn = new wxButton(this, wxID_ANY, "Add", DUPoint(7, 202), DUSize(50, 14));
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
     }
-    {
-        auto* btn = new wxButton(this, wxID_ANY, "Remove", DUPoint(80, 201), DUSize(50, 14));
-    }
+    SetSizerAndFit(mainSizer);
+    Layout();
 }
 

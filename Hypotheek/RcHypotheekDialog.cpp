@@ -9,9 +9,9 @@ RcHypotheekDialog::RcHypotheekDialog(wxWindow* parent)
     SetFont(wxFontInfo(8).FaceName("MS Shell Dlg"));
     SetClientSize(ConvertDialogToPixels(wxSize(500, 312)));
 
-    auto DUPoint = [this](int x, int y) { return ConvertDialogToPixels(wxPoint(x, y)); };
-    auto DUSize  = [this](int w, int h) { return ConvertDialogToPixels(wxSize(w, h)); };
-
-    new wxNotebook(this, wxID_ANY, DUPoint(7, 7), DUSize(491, 300));
+    auto* mainSizer = new wxBoxSizer(wxVERTICAL);
+    mainSizer->Add(new wxNotebook(this, wxID_ANY));
+    SetSizerAndFit(mainSizer);
+    Layout();
 }
 

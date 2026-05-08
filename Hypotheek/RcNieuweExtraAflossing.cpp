@@ -9,19 +9,28 @@ RcNieuweExtraAflossing::RcNieuweExtraAflossing(wxWindow* parent)
     SetFont(wxFontInfo(8).FaceName("MS Shell Dlg"));
     SetClientSize(ConvertDialogToPixels(wxSize(311, 146)));
 
-    auto DUPoint = [this](int x, int y) { return ConvertDialogToPixels(wxPoint(x, y)); };
-    auto DUSize  = [this](int w, int h) { return ConvertDialogToPixels(wxSize(w, h)); };
-
+    auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
-        auto* btn = new wxButton(this, wxID_ANY, "OK", DUPoint(199, 125), DUSize(50, 14));
-        btn->SetDefault();
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Datum"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
     }
     {
-        auto* btn = new wxButton(this, wxID_ANY, "Cancel", DUPoint(254, 125), DUSize(50, 14));
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+    box->Add(new wxStaticText(this, wxID_ANY, "Bedrag"));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
     }
-    new wxStaticText(this, wxID_ANY, "Datum", DUPoint(16, 15), DUSize(22, 8));
-    new wxStaticText(this, wxID_ANY, "Bedrag", DUPoint(15, 38), DUSize(24, 8));
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(88, 14), DUSize(110, 14), 0);
-    new wxTextCtrl(this, wxID_ANY, wxEmptyString, DUPoint(87, 36), DUSize(112, 14), 0);
+    {
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    SetSizerAndFit(mainSizer);
+    Layout();
 }
 

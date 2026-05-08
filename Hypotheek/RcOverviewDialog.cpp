@@ -8,15 +8,22 @@ RcOverviewDialog::RcOverviewDialog(wxWindow* parent)
     SetFont(wxFontInfo(8).FaceName("MS Shell Dlg"));
     SetClientSize(ConvertDialogToPixels(wxSize(440, 292)));
 
-    auto DUPoint = [this](int x, int y) { return ConvertDialogToPixels(wxPoint(x, y)); };
-    auto DUSize  = [this](int w, int h) { return ConvertDialogToPixels(wxSize(w, h)); };
-
-    new wxStaticBox(this, wxID_ANY, "Static", DUPoint(7, 7), DUSize(212, 40));
-    new wxRadioButton(this, wxID_ANY, "Monthly", DUPoint(16, 16), DUSize(409, 10));
-    new wxRadioButton(this, wxID_ANY, "Yearly", DUPoint(16, 32), DUSize(36, 10));
-    new wxListCtrl(this, wxID_ANY, DUPoint(7, 57), DUSize(426, 202), wxLC_REPORT | wxBORDER_SIMPLE);
+    auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
-        auto* btn = new wxButton(this, wxID_ANY, "Export", DUPoint(267, 28), DUSize(166, 14));
+    auto box = new wxBoxSizer(wxHORIZONTAL);
+    {
+    auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "Static");
+    box->Add(sizer); 
+    sizer->Add(new wxRadioButton(this, wxID_ANY, "Yearly"));
+    mainSizer->Add(sizer, 0, wxEXPAND | wxALL, 5);
     }
+    box->Add(new wxRadioButton(this, wxID_ANY, "Monthly"));
+    // TODO: CONTROL class ""
+    box->Add(new wxWindow(this, wxID_ANY));
+    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+    }
+    mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));
+    SetSizerAndFit(mainSizer);
+    Layout();
 }
 
