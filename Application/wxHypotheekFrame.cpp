@@ -23,4 +23,11 @@ wxHypotheekFrame::wxHypotheekFrame()
     notebook->AddPage(tab2, "Lasten Natasja");
     notebook->AddPage(tab3, "Extra aflossingen");
     notebook->AddPage(tab4, "Overview");
+
+    auto* mainSizer = new wxBoxSizer(wxVERTICAL);
+    mainSizer->Add(notebook, 1, wxEXPAND);
+
+    SetSizer(mainSizer);
+    SetSize(800, 600);   // or your converted size
+    Layout();
 }
