@@ -11,12 +11,12 @@ RcExtraAflossingen::RcExtraAflossingen(wxWindow* parent)
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));
     {
-    auto box = new wxBoxSizer(wxHORIZONTAL);
-    // TODO: CONTROL class ""
-    box->Add(new wxWindow(this, wxID_ANY));
-    // TODO: CONTROL class ""
-    box->Add(new wxWindow(this, wxID_ANY));
-    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+        auto box = new wxBoxSizer(wxHORIZONTAL);
+        // TODO: CONTROL class ""
+        box->Add(new wxWindow(this, wxID_ANY));
+        // TODO: CONTROL class ""
+        box->Add(new wxWindow(this, wxID_ANY));
+        mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     SetSizerAndFit(mainSizer);
     Layout();

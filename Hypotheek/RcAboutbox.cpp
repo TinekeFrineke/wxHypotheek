@@ -11,12 +11,12 @@ RcAboutbox::RcAboutbox(wxWindow* parent)
 
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
-    auto box = new wxBoxSizer(wxHORIZONTAL);
-    // TODO: CONTROL class ""
-    box->Add(new wxWindow(this, wxID_ANY));
-    box->Add(new wxStaticText(this, wxID_ANY, "Hypotheek, Version 1.0"));
-    box->Add(new wxStaticText(this, wxID_ANY, "Copyright (C) 2023"));
-    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+        auto box = new wxBoxSizer(wxHORIZONTAL);
+        // TODO: CONTROL class ""
+        box->Add(new wxWindow(this, wxID_ANY));
+        box->Add(new wxStaticText(this, wxID_ANY, "Hypotheek, Version 1.0"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        box->Add(new wxStaticText(this, wxID_ANY, "Copyright (C) 2023"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     // TODO: CONTROL class ""
     mainSizer->Add(new wxWindow(this, wxID_ANY));

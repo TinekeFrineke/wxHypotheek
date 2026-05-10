@@ -11,24 +11,26 @@ RcNieuweExtraAflossing::RcNieuweExtraAflossing(wxWindow* parent)
 
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
-    auto box = new wxBoxSizer(wxHORIZONTAL);
-    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
-    box->Add(new wxStaticText(this, wxID_ANY, "Datum"));
-    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+        auto box = new wxBoxSizer(wxHORIZONTAL);
+        box->Add(new wxStaticText(this, wxID_ANY, "Datum"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_DATUM", wxDefaultPosition, wxDefaultSize, 0);
+        box->Add(editText);
+        mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
-    auto box = new wxBoxSizer(wxHORIZONTAL);
-    box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
-    box->Add(new wxStaticText(this, wxID_ANY, "Bedrag"));
-    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+        auto box = new wxBoxSizer(wxHORIZONTAL);
+        box->Add(new wxStaticText(this, wxID_ANY, "Bedrag"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_BEDRAG", wxDefaultPosition, wxDefaultSize, 0);
+        box->Add(editText);
+        mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
-    auto box = new wxBoxSizer(wxHORIZONTAL);
-    // TODO: CONTROL class ""
-    box->Add(new wxWindow(this, wxID_ANY));
-    // TODO: CONTROL class ""
-    box->Add(new wxWindow(this, wxID_ANY));
-    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+        auto box = new wxBoxSizer(wxHORIZONTAL);
+        // TODO: CONTROL class ""
+        box->Add(new wxWindow(this, wxID_ANY));
+        // TODO: CONTROL class ""
+        box->Add(new wxWindow(this, wxID_ANY));
+        mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     SetSizerAndFit(mainSizer);
     Layout();

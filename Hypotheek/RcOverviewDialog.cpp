@@ -10,17 +10,16 @@ RcOverviewDialog::RcOverviewDialog(wxWindow* parent)
 
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
-    auto box = new wxBoxSizer(wxHORIZONTAL);
-    {
-    auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "Static");
-    box->Add(sizer); 
-    sizer->Add(new wxRadioButton(this, wxID_ANY, "Yearly"));
-    mainSizer->Add(sizer, 0, wxEXPAND | wxALL, 5);
-    }
-    box->Add(new wxRadioButton(this, wxID_ANY, "Monthly"));
-    // TODO: CONTROL class ""
-    box->Add(new wxWindow(this, wxID_ANY));
-    mainSizer->Add(box, 0, wxEXPAND | wxALL, 5);
+        auto box = new wxBoxSizer(wxHORIZONTAL);
+        {
+            auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "Static");
+            sizer->Add(new wxRadioButton(this, wxID_ANY, "Yearly"));
+            box->Add(sizer, 0, wxEXPAND | wxALL, 5);
+        }
+        box->Add(new wxRadioButton(this, wxID_ANY, "Monthly"));
+        // TODO: CONTROL class ""
+        box->Add(new wxWindow(this, wxID_ANY));
+        mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));
     SetSizerAndFit(mainSizer);
