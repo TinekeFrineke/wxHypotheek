@@ -26,10 +26,15 @@ RcNieuweExtraAflossing::RcNieuweExtraAflossing(wxWindow* parent)
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        // TODO: CONTROL class ""
-        box->Add(new wxWindow(this, wxID_ANY));
-        // TODO: CONTROL class ""
-        box->Add(new wxWindow(this, wxID_ANY));
+        {
+            auto* btn = new wxButton(this, wxID_ANY, "OK");
+            box->Add(btn);
+            btn->SetDefault();
+        }
+        {
+            auto* btn = new wxButton(this, wxID_ANY, "Cancel");
+            box->Add(btn);
+        }
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     SetSizerAndFit(mainSizer);

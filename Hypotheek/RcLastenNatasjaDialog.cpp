@@ -31,22 +31,22 @@ RcLastenNatasjaDialog::RcLastenNatasjaDialog(wxWindow* parent)
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
-        auto box = new wxBoxSizer(wxHORIZONTAL);
+        auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "Hypotheekvorm");
         {
-            auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "Hypotheekvorm");
-            {
-                auto box = new wxBoxSizer(wxHORIZONTAL);
-                box->Add(new wxRadioButton(this, wxID_ANY, "Annuitair"));
-                box->Add(new wxRadioButton(this, wxID_ANY, "Aflossingsvrij"));
-                sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
-            }
-            box->Add(sizer, 0, wxEXPAND | wxALL, 5);
+            auto box = new wxBoxSizer(wxHORIZONTAL);
+            box->Add(new wxRadioButton(this, wxID_ANY, "Annuitair"));
+            box->Add(new wxRadioButton(this, wxID_ANY, "Aflossingsvrij"));
+            sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
+        mainSizer->Add(sizer, 0, wxEXPAND | wxALL, 5);
+    }
+    {
+        auto box = new wxBoxSizer(wxHORIZONTAL);
+        box->Add(new wxStaticText(this, wxID_ANY, "Jaarrente"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
         auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_JAARRENTE_EDIT", wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
         box->Add(editText);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
-    mainSizer->Add(new wxStaticText(this, wxID_ANY, "Jaarrente"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
         box->Add(new wxStaticText(this, wxID_ANY, "Schenkingen per jaar"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);

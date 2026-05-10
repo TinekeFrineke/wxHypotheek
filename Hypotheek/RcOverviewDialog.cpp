@@ -17,8 +17,10 @@ RcOverviewDialog::RcOverviewDialog(wxWindow* parent)
             box->Add(sizer, 0, wxEXPAND | wxALL, 5);
         }
         box->Add(new wxRadioButton(this, wxID_ANY, "Monthly"));
-        // TODO: CONTROL class ""
-        box->Add(new wxWindow(this, wxID_ANY));
+        {
+            auto* btn = new wxButton(this, wxID_ANY, "Export");
+            box->Add(btn);
+        }
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));

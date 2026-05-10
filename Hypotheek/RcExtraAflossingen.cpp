@@ -12,10 +12,14 @@ RcExtraAflossingen::RcExtraAflossingen(wxWindow* parent)
     mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        // TODO: CONTROL class ""
-        box->Add(new wxWindow(this, wxID_ANY));
-        // TODO: CONTROL class ""
-        box->Add(new wxWindow(this, wxID_ANY));
+        {
+            auto* btn = new wxButton(this, wxID_ANY, "Add");
+            box->Add(btn);
+        }
+        {
+            auto* btn = new wxButton(this, wxID_ANY, "Remove");
+            box->Add(btn);
+        }
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     SetSizerAndFit(mainSizer);

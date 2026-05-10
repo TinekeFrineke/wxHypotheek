@@ -13,10 +13,14 @@ RcInvoerDialog::RcInvoerDialog(wxWindow* parent)
         auto box = new wxBoxSizer(wxHORIZONTAL);
         box->Add(new wxStaticText(this, wxID_ANY, "Pand"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
         box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
-        // TODO: CONTROL class ""
-        box->Add(new wxWindow(this, wxID_ANY));
-        // TODO: CONTROL class ""
-        box->Add(new wxWindow(this, wxID_ANY));
+        {
+            auto* btn = new wxButton(this, wxID_ANY, "Save");
+            box->Add(btn);
+        }
+        {
+            auto* btn = new wxButton(this, wxID_ANY, "Delete");
+            box->Add(btn);
+        }
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
