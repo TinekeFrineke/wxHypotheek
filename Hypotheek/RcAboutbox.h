@@ -9,6 +9,7 @@
 class RcAboutbox : public wxDialog
 {
 public:
+    wxButton* m_idok;
     explicit RcAboutbox(wxWindow* parent);
 };
 

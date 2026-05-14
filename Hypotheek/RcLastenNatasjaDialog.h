@@ -9,6 +9,19 @@
 class RcLastenNatasjaDialog : public wxPanel
 {
 public:
+    wxTextCtrl* m_idcLeningEdit;
+    wxTextCtrl* m_idcEditStartdatum;
+    wxTextCtrl* m_idcRentePercentageEdit;
+    wxRadioButton* m_idcRadioAnnuitair;
+    wxRadioButton* m_idcRadioAflossingsvrij;
+    wxTextCtrl* m_idcJaarrenteEdit;
+    wxTextCtrl* m_idcSchenkingenEdit;
+    wxTextCtrl* m_idcRestJaarrenteEdit;
+    wxTextCtrl* m_idcMaandrenteEdit;
+    wxTextCtrl* m_idcEditVve;
+    wxTextCtrl* m_idcErfpachtEdit;
+    wxTextCtrl* m_idcOpstalverzekeringEdit;
+    wxTextCtrl* m_idcTotaleLastenEdit;
     explicit RcLastenNatasjaDialog(wxWindow* parent);
 };
 

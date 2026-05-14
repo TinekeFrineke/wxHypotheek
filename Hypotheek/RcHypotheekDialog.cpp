@@ -10,7 +10,8 @@ RcHypotheekDialog::RcHypotheekDialog(wxWindow* parent)
     SetClientSize(ConvertDialogToPixels(wxSize(500, 312)));
 
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
-    mainSizer->Add(new wxNotebook(this, wxID_ANY));
+    m_idcHypotheekTab = new wxNotebook(this, wxID_ANY);
+    mainSizer->Add(m_idcHypotheekTab); 
     SetSizerAndFit(mainSizer);
     Layout();
 }

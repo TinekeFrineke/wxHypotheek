@@ -9,16 +9,17 @@ RcExtraAflossingen::RcExtraAflossingen(wxWindow* parent)
     SetClientSize(ConvertDialogToPixels(wxSize(421, 368)));
 
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
-    mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));
+    m_idcAflossingenList = new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE);
+    mainSizer->Add(m_idcAflossingenList, 1, wxEXPAND | wxALL, 5);
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
         {
-            auto* btn = new wxButton(this, wxID_ANY, "Add");
-            box->Add(btn);
+            m_idcOk = new wxButton(this, wxID_ANY, "Add");
+            box->Add(m_idcOk);
         }
         {
-            auto* btn = new wxButton(this, wxID_ANY, "Remove");
-            box->Add(btn);
+            m_idcCancel = new wxButton(this, wxID_ANY, "Remove");
+            box->Add(m_idcCancel);
         }
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }

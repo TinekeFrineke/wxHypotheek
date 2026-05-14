@@ -9,6 +9,7 @@
 class RcHypotheekDialog : public wxDialog
 {
 public:
+    wxNotebook* m_idcHypotheekTab;
     explicit RcHypotheekDialog(wxWindow* parent);
 };
 

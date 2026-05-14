@@ -11,89 +11,102 @@ RcLastenNatasjaDialog::RcLastenNatasjaDialog(wxWindow* parent)
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Lening"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_LENING_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Lening"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcLeningEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcLeningEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcLeningEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Startdatum"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_EDIT_STARTDATUM", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Startdatum"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcEditStartdatum = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcEditStartdatum->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcEditStartdatum, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Rentepercentage"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_RENTE_PERCENTAGE_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Rentepercentage"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcRentePercentageEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcRentePercentageEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcRentePercentageEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "Hypotheekvorm");
         {
             auto box = new wxBoxSizer(wxHORIZONTAL);
-            box->Add(new wxRadioButton(this, wxID_ANY, "Annuitair"));
-            box->Add(new wxRadioButton(this, wxID_ANY, "Aflossingsvrij"));
+            m_idcRadioAnnuitair = new wxRadioButton(this, wxID_ANY, "Annuitair");
+            box->Add(m_idcRadioAnnuitair);
+            m_idcRadioAflossingsvrij = new wxRadioButton(this, wxID_ANY, "Aflossingsvrij");
+            box->Add(m_idcRadioAflossingsvrij);
             sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
         mainSizer->Add(sizer, 0, wxEXPAND | wxALL, 5);
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Jaarrente"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_JAARRENTE_EDIT", wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Jaarrente"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcJaarrenteEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
+        m_idcJaarrenteEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcJaarrenteEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Schenkingen per jaar"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_SCHENKINGEN_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Schenkingen per jaar"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcSchenkingenEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcSchenkingenEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcSchenkingenEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Rest jaarrente"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_REST_JAARRENTE_EDIT", wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Rest jaarrente"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcRestJaarrenteEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
+        m_idcRestJaarrenteEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcRestJaarrenteEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Maandrente"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_MAANDRENTE_EDIT", wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Maandrente"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcMaandrenteEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
+        m_idcMaandrenteEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcMaandrenteEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Vve"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_EDIT_VVE", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Vve"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcEditVve = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcEditVve->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcEditVve, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Erfpacht"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_ERFPACHT_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Erfpacht"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcErfpachtEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcErfpachtEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcErfpachtEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Opstalverzekering"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_OPSTALVERZEKERING_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Opstalverzekering"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcOpstalverzekeringEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcOpstalverzekeringEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcOpstalverzekeringEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Totale lasten"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_TOTALE_LASTEN_EDIT", wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Totale lasten"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcTotaleLastenEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
+        m_idcTotaleLastenEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcTotaleLastenEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     SetSizerAndFit(mainSizer);

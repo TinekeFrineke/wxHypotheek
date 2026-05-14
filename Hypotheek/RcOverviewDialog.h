@@ -9,6 +9,10 @@
 class RcOverviewDialog : public wxPanel
 {
 public:
+    wxRadioButton* m_idcRadioYearly;
+    wxRadioButton* m_idcRadioMonthly;
+    wxButton* m_idWindowTileVert;
+    wxListCtrl* m_idcOverviewList;
     explicit RcOverviewDialog(wxWindow* parent);
 };
 

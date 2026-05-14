@@ -13,14 +13,14 @@ RcAboutbox::RcAboutbox(wxWindow* parent)
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
         // TODO: ICON "IDR_MAINFRAME"
-        box->Add(new wxStaticText(this, wxID_ANY, "Hypotheek, Version 1.0"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        box->Add(new wxStaticText(this, wxID_ANY, "Copyright (C) 2023"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        box->Add(new wxStaticText(this, wxID_ANY, "Hypotheek, Version 1.0"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        box->Add(new wxStaticText(this, wxID_ANY, "Copyright (C) 2023"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
-        auto* btn = new wxButton(this, wxID_ANY, "OK");
-        mainSizer->Add(btn);
-        btn->SetDefault();
+        m_idok = new wxButton(this, wxID_ANY, "OK");
+        mainSizer->Add(m_idok);
+        m_idok->SetDefault();
     }
     SetSizerAndFit(mainSizer);
     Layout();

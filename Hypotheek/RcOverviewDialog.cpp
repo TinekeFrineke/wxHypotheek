@@ -13,17 +13,20 @@ RcOverviewDialog::RcOverviewDialog(wxWindow* parent)
         auto box = new wxBoxSizer(wxHORIZONTAL);
         {
             auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "Static");
-            sizer->Add(new wxRadioButton(this, wxID_ANY, "Yearly"));
+            m_idcRadioYearly = new wxRadioButton(this, wxID_ANY, "Yearly");
+            sizer->Add(m_idcRadioYearly);
             box->Add(sizer, 0, wxEXPAND | wxALL, 5);
         }
-        box->Add(new wxRadioButton(this, wxID_ANY, "Monthly"));
+        m_idcRadioMonthly = new wxRadioButton(this, wxID_ANY, "Monthly");
+        box->Add(m_idcRadioMonthly);
         {
-            auto* btn = new wxButton(this, wxID_ANY, "Export");
-            box->Add(btn);
+            m_idWindowTileVert = new wxButton(this, wxID_ANY, "Export");
+            box->Add(m_idWindowTileVert);
         }
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
-    mainSizer->Add(new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE));
+    m_idcOverviewList = new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxBORDER_SIMPLE);
+    mainSizer->Add(m_idcOverviewList, 1, wxEXPAND | wxALL, 5);
     SetSizerAndFit(mainSizer);
     Layout();
 }

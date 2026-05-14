@@ -11,90 +11,101 @@ RcInvoerDialog::RcInvoerDialog(wxWindow* parent)
     auto* mainSizer = new wxBoxSizer(wxVERTICAL);
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Pand"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        box->Add(new wxComboBox(this, wxID_ANY, wxEmptyString));
+        box->Add(new wxStaticText(this, wxID_ANY, "Pand"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcPandCombo = new wxComboBox(this, wxID_ANY, wxEmptyString);
+        box->Add(m_idcPandCombo); 
         {
-            auto* btn = new wxButton(this, wxID_ANY, "Save");
-            box->Add(btn);
+            m_idcSaveButton = new wxButton(this, wxID_ANY, "Save");
+            box->Add(m_idcSaveButton);
         }
         {
-            auto* btn = new wxButton(this, wxID_ANY, "Delete");
-            box->Add(btn);
+            m_idcDeleteButton = new wxButton(this, wxID_ANY, "Delete");
+            box->Add(m_idcDeleteButton);
         }
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Koopsom"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_KOOPSOM_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Koopsom"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcKoopsomEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcKoopsomEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcKoopsomEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto sizer = new wxStaticBoxSizer(wxVERTICAL, this, "&Kosten Koper");
         {
             auto box = new wxBoxSizer(wxHORIZONTAL);
-            box->Add(new wxStaticText(this, wxID_ANY, "Taxatie"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-            auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_TAXATIE_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-            box->Add(editText);
+            box->Add(new wxStaticText(this, wxID_ANY, "Taxatie"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+            m_idcTaxatieEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+            m_idcTaxatieEdit->SetMinSize(wxSize(150, -1));
+            box->Add(m_idcTaxatieEdit, 2, wxEXPAND);
             sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
         {
             auto box = new wxBoxSizer(wxHORIZONTAL);
-            box->Add(new wxStaticText(this, wxID_ANY, "ING advies"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-            auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_ING_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-            box->Add(editText);
+            box->Add(new wxStaticText(this, wxID_ANY, "ING advies"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+            m_idcIngEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+            m_idcIngEdit->SetMinSize(wxSize(150, -1));
+            box->Add(m_idcIngEdit, 2, wxEXPAND);
             sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
         {
             auto box = new wxBoxSizer(wxHORIZONTAL);
-            box->Add(new wxStaticText(this, wxID_ANY, "Rieks"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-            auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_RIEKS_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-            box->Add(editText);
+            box->Add(new wxStaticText(this, wxID_ANY, "Rieks"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+            m_idcRieksEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+            m_idcRieksEdit->SetMinSize(wxSize(150, -1));
+            box->Add(m_idcRieksEdit, 2, wxEXPAND);
             sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
         {
             auto box = new wxBoxSizer(wxHORIZONTAL);
-            box->Add(new wxStaticText(this, wxID_ANY, "NHG"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-            auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_NHG_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-            box->Add(editText);
+            box->Add(new wxStaticText(this, wxID_ANY, "NHG"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+            m_idcNhgEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+            m_idcNhgEdit->SetMinSize(wxSize(150, -1));
+            box->Add(m_idcNhgEdit, 2, wxEXPAND);
             sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
         {
             auto box = new wxBoxSizer(wxHORIZONTAL);
-            box->Add(new wxStaticText(this, wxID_ANY, "Notaris"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-            auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_NOTARIS_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-            box->Add(editText);
+            box->Add(new wxStaticText(this, wxID_ANY, "Notaris"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+            m_idcNotarisEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+            m_idcNotarisEdit->SetMinSize(wxSize(150, -1));
+            box->Add(m_idcNotarisEdit, 2, wxEXPAND);
             sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
         {
             auto box = new wxBoxSizer(wxHORIZONTAL);
-            box->Add(new wxStaticText(this, wxID_ANY, "Overig"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-            auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_OVERIG_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-            box->Add(editText);
+            box->Add(new wxStaticText(this, wxID_ANY, "Overig"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+            m_idcOverigEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+            m_idcOverigEdit->SetMinSize(wxSize(150, -1));
+            box->Add(m_idcOverigEdit, 2, wxEXPAND);
             sizer->Add(box, 0, wxEXPAND | wxALL, 5); 
         }
         mainSizer->Add(sizer, 0, wxEXPAND | wxALL, 5);
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Totaal"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_KOSTEN_KOPER_TOTAAL_EDIT", wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Totaal"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcKostenKoperTotaalEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
+        m_idcKostenKoperTotaalEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcKostenKoperTotaalEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Eigen geld Natasja"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_NATASJA_EIGEN_GELD_EDIT", wxDefaultPosition, wxDefaultSize, 0);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Eigen geld Natasja"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcNatasjaEigenGeldEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
+        m_idcNatasjaEigenGeldEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcNatasjaEigenGeldEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
-        box->Add(new wxStaticText(this, wxID_ANY, "Lenen van papa en mama"), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        auto editText = new wxTextCtrl(this, wxID_ANY, "IDC_LENEN_EDIT", wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
-        box->Add(editText);
+        box->Add(new wxStaticText(this, wxID_ANY, "Lenen van papa en mama"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
+        m_idcLenenEdit = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
+        m_idcLenenEdit->SetMinSize(wxSize(150, -1));
+        box->Add(m_idcLenenEdit, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     SetSizerAndFit(mainSizer);

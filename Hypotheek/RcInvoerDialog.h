@@ -9,6 +9,19 @@
 class RcInvoerDialog : public wxPanel
 {
 public:
+    wxComboBox* m_idcPandCombo;
+    wxButton* m_idcSaveButton;
+    wxButton* m_idcDeleteButton;
+    wxTextCtrl* m_idcKoopsomEdit;
+    wxTextCtrl* m_idcTaxatieEdit;
+    wxTextCtrl* m_idcIngEdit;
+    wxTextCtrl* m_idcRieksEdit;
+    wxTextCtrl* m_idcNhgEdit;
+    wxTextCtrl* m_idcNotarisEdit;
+    wxTextCtrl* m_idcOverigEdit;
+    wxTextCtrl* m_idcKostenKoperTotaalEdit;
+    wxTextCtrl* m_idcNatasjaEigenGeldEdit;
+    wxTextCtrl* m_idcLenenEdit;
     explicit RcInvoerDialog(wxWindow* parent);
 };
 

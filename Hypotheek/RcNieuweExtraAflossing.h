@@ -9,6 +9,10 @@
 class RcNieuweExtraAflossing : public wxDialog
 {
 public:
+    wxTextCtrl* m_idcDatum;
+    wxTextCtrl* m_idcBedrag;
+    wxButton* m_idok;
+    wxButton* m_idcancel;
     explicit RcNieuweExtraAflossing(wxWindow* parent);
 };
 
