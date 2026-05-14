@@ -1,7 +1,7 @@
 
 #include "wxHypotheek.h"
 
-#include "Hypotheek/RcHypotheekDialog.h"
+#include "wxBase/RcHypotheekDialog.h"
 
 #include "wxHypotheekFrame.h"
 

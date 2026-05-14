@@ -10,7 +10,8 @@ target_compile_definitions(wxHypotheek PRIVATE
 )
 
 find_package(wxWidgets CONFIG REQUIRED)
-target_link_libraries(wxHypotheek PRIVATE wx::core wx::base)
+target_link_libraries(wxHypotheek PRIVATE
+    wx::core wx::base wxBase)
 
 target_sources(wxHypotheek
   PRIVATE
@@ -19,23 +20,10 @@ target_sources(wxHypotheek
     Application/wxHypotheek.h
     Application/wxHypotheekFrame.cpp
     Application/wxHypotheekFrame.h
-    Hypotheek/RcAboutbox.cpp
-    Hypotheek/RcAboutbox.h
-    Hypotheek/RcExtraAflossingen.cpp
-    Hypotheek/RcExtraAflossingen.h
-    Hypotheek/RcHypotheekDialog.cpp
-    Hypotheek/RcHypotheekDialog.h
-    Hypotheek/RcInvoerDialog.cpp
-    Hypotheek/RcInvoerDialog.h
-    Hypotheek/RcLastenNatasjaDialog.cpp
-    Hypotheek/RcLastenNatasjaDialog.h
-    Hypotheek/RcNieuweExtraAflossing.cpp
-    Hypotheek/RcNieuweExtraAflossing.h
-    Hypotheek/RcOverviewDialog.cpp
-    Hypotheek/RcOverviewDialog.h
-
 )
 
 target_include_directories(wxHypotheek PRIVATE
     ${CMAKE_SOURCE_DIR}
 )
+
+add_subdirectory(WxBase)

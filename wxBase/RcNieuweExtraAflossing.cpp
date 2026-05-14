@@ -13,16 +13,14 @@ RcNieuweExtraAflossing::RcNieuweExtraAflossing(wxWindow* parent)
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
         box->Add(new wxStaticText(this, wxID_ANY, "Datum"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        m_idcDatum = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
-        m_idcDatum->SetMinSize(wxSize(150, -1));
+        m_idcDatum = new wxTextCtrl(this, wxID_ANY);
         box->Add(m_idcDatum, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }
     {
         auto box = new wxBoxSizer(wxHORIZONTAL);
         box->Add(new wxStaticText(this, wxID_ANY, "Bedrag"), 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-        m_idcBedrag = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0);
-        m_idcBedrag->SetMinSize(wxSize(150, -1));
+        m_idcBedrag = new wxTextCtrl(this, wxID_ANY);
         box->Add(m_idcBedrag, 2, wxEXPAND);
         mainSizer->Add(box, 0, wxEXPAND | wxALL, 5); 
     }

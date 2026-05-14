@@ -9,9 +9,11 @@
 class RcExtraAflossingen : public wxPanel
 {
 public:
+    explicit RcExtraAflossingen(wxWindow* parent);
+
+protected:
     wxListCtrl* m_idcAflossingenList;
     wxButton* m_idcOk;
     wxButton* m_idcCancel;
-    explicit RcExtraAflossingen(wxWindow* parent);
 };
 

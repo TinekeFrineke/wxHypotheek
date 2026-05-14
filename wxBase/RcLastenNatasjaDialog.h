@@ -9,6 +9,9 @@
 class RcLastenNatasjaDialog : public wxPanel
 {
 public:
+    explicit RcLastenNatasjaDialog(wxWindow* parent);
+
+protected:
     wxTextCtrl* m_idcLeningEdit;
     wxTextCtrl* m_idcEditStartdatum;
     wxTextCtrl* m_idcRentePercentageEdit;
@@ -22,6 +25,5 @@ public:
     wxTextCtrl* m_idcErfpachtEdit;
     wxTextCtrl* m_idcOpstalverzekeringEdit;
     wxTextCtrl* m_idcTotaleLastenEdit;
-    explicit RcLastenNatasjaDialog(wxWindow* parent);
 };
 

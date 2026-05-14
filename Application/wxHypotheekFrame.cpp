@@ -3,10 +3,10 @@
 
 #include <wx/notebook.h>
 
-#include "Hypotheek/RcExtraAflossingen.h"
-#include "Hypotheek/RcInvoerDialog.h"
-#include "Hypotheek/RcLastenNatasjaDialog.h"
-#include "Hypotheek/RcOverviewDialog.h"
+#include "wxBase/RcExtraAflossingen.h"
+#include "wxBase/RcInvoerDialog.h"
+#include "wxBase/RcLastenNatasjaDialog.h"
+#include "wxBase/RcOverviewDialog.h"
 
 
 wxHypotheekFrame::wxHypotheekFrame()
