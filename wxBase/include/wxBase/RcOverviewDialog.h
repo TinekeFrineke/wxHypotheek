@@ -12,8 +12,8 @@ public:
     explicit RcOverviewDialog(wxWindow* parent);
 
 protected:
-    wxRadioButton* m_idcRadioYearly;
     wxRadioButton* m_idcRadioMonthly;
+    wxRadioButton* m_idcRadioYearly;
     wxButton* m_idWindowTileVert;
     wxListCtrl* m_idcOverviewList;
 };
