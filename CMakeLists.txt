@@ -11,3 +11,4 @@ find_package(wxWidgets CONFIG REQUIRED)
 
 add_subdirectory(wxBase)
 add_subdirectory(wxHypotheek)
+add_subdirectory(wxUi)

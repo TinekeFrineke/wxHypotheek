@@ -2,8 +2,8 @@
 #include "wxHypotheek.h"
 
 #include "wxBase/RcHypotheekDialog.h"
+#include "wxUi/wxHypotheekFrame.h"
 
-#include "wxHypotheekFrame.h"
 
 wxHypotheek::wxHypotheek()
     : m_frame(nullptr)
