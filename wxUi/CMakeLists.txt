@@ -10,9 +10,21 @@ target_include_directories(wxUi PRIVATE
 
 target_sources(wxUi
   PUBLIC
+    include/wxUi/wxAboutBox.h
+    include/wxUi/wxExtraAflossingen.h
+    include/wxUi/wxHypotheekDialog.h
     include/wxUi/wxHypotheekFrame.h
+    include/wxUi/wxLastenNatasjaDialog.h
+    include/wxUi/wxNieuweExtraAflossing.h
+    include/wxUi/wxOverviewDialog.h
   PRIVATE
+    src/wxAboutBox.cpp
+    src/wxExtraAflossingen.cpp
+    src/wxHypotheekDialog.cpp
     src/wxHypotheekFrame.cpp
+    src/wxLastenNatasjaDialog.cpp
+    src/wxNieuweExtraAflossing.cpp
+    src/wxOverviewDialog.cpp
 )
 
 target_link_libraries(wxUi PRIVATE wx::core wx::base wxBase)
