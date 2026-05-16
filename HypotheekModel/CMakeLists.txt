@@ -40,9 +40,9 @@ target_sources(HypotheekModel
 
 target_include_directories(HypotheekModel PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
-    C:/Projects/Combined/utilities/interface
 )
 
 target_include_directories(HypotheekModel PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include/HypotheekModel
+    C:/Projects/Combined/utilities/interface
 )

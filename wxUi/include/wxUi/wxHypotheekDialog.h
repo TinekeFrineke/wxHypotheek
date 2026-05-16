@@ -3,7 +3,7 @@
 
 #include "wxBase/RcHypotheekDialog.h"
 
-namespace wxUI {
+namespace wxUi {
 
 class wxHypotheekDialog: public RcHypotheekDialog
 {

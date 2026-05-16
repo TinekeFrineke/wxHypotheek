@@ -14,6 +14,7 @@ target_sources(wxUi
     include/wxUi/wxExtraAflossingen.h
     include/wxUi/wxHypotheekDialog.h
     include/wxUi/wxHypotheekFrame.h
+    include/wxUi/wxInvoerDialog.h
     include/wxUi/wxLastenNatasjaDialog.h
     include/wxUi/wxNieuweExtraAflossing.h
     include/wxUi/wxOverviewDialog.h
@@ -22,6 +23,7 @@ target_sources(wxUi
     src/wxExtraAflossingen.cpp
     src/wxHypotheekDialog.cpp
     src/wxHypotheekFrame.cpp
+    src/wxInvoerDialog.cpp
     src/wxLastenNatasjaDialog.cpp
     src/wxNieuweExtraAflossing.cpp
     src/wxOverviewDialog.cpp

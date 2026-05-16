@@ -3,7 +3,7 @@
 
 #include "wxBase/RcExtraAflossingen.h"
 
-namespace wxUI {
+namespace wxUi {
 
 class wxExtraAflossingen: public RcExtraAflossingen
 {

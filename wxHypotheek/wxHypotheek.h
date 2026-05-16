@@ -2,7 +2,7 @@
 
 #include <wx/wx.h>
 
-class wxHypotheekFrame;
+namespace wxUi { class wxHypotheekFrame; }
 
 class wxHypotheek
     : public wxApp
@@ -14,5 +14,5 @@ public:
     bool OnInit() override;
 
 private:
-    wxHypotheekFrame* m_frame;
+    wxUi::wxHypotheekFrame* m_frame;
 };

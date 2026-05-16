@@ -3,7 +3,7 @@
 
 #include "wxBase/RcNieuweExtraAflossing.h"
 
-namespace wxUI {
+namespace wxUi {
 
 class wxNieuweExtraAflossing: public RcNieuweExtraAflossing
 {

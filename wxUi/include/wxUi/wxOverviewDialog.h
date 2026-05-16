@@ -3,7 +3,7 @@
 
 #include "wxBase/RcOverviewDialog.h"
 
-namespace wxUI {
+namespace wxUi {
 
 class wxOverviewDialog: public RcOverviewDialog
 {

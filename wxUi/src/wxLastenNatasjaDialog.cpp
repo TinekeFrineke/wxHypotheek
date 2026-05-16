@@ -1,7 +1,7 @@
 
 #include "wxLastenNatasjaDialog.h"
 
-namespace wxUI {
+namespace wxUi {
 
 wxLastenNatasjaDialog::wxLastenNatasjaDialog(wxWindow* parent)
     : RcLastenNatasjaDialog(parent)

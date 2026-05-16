@@ -1,7 +1,7 @@
 
 #include "wxNieuweExtraAflossing.h"
 
-namespace wxUI {
+namespace wxUi {
 
 wxNieuweExtraAflossing::wxNieuweExtraAflossing(wxWindow* parent)
     : RcNieuweExtraAflossing(parent)

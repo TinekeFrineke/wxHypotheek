@@ -1,7 +1,7 @@
 
 #include "wxHypotheekDialog.h"
 
-namespace wxUI {
+namespace wxUi {
 
 wxHypotheekDialog::wxHypotheekDialog(wxWindow* parent)
     : RcHypotheekDialog(parent)

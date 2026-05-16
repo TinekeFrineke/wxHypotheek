@@ -1,7 +1,7 @@
 
 #include "wxOverviewDialog.h"
 
-namespace wxUI {
+namespace wxUi {
 
 wxOverviewDialog::wxOverviewDialog(wxWindow* parent)
     : RcOverviewDialog(parent)

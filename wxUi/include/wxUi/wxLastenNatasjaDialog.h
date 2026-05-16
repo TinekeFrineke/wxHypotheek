@@ -3,7 +3,7 @@
 
 #include "wxBase/RcLastenNatasjaDialog.h"
 
-namespace wxUI {
+namespace wxUi {
 
 class wxLastenNatasjaDialog: public RcLastenNatasjaDialog
 {

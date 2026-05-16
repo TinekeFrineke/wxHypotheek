@@ -1,7 +1,7 @@
 
 #include "wxExtraAflossingen.h"
 
-namespace wxUI {
+namespace wxUi {
 
 wxExtraAflossingen::wxExtraAflossingen(wxWindow* parent)
     : RcExtraAflossingen(parent)

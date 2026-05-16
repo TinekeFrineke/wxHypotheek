@@ -3,7 +3,7 @@
 add_library(wxBase STATIC)
 
 target_sources(wxBase
-  PUBLIC
+  PRIVATE
     include/wxBase/RcAboutbox.h
     include/wxBase/RcExtraAflossingen.h
     include/wxBase/RcHypotheekDialog.h
@@ -11,8 +11,6 @@ target_sources(wxBase
     include/wxBase/RcLastenNatasjaDialog.h
     include/wxBase/RcNieuweExtraAflossing.h
     include/wxBase/RcOverviewDialog.h
-
-  PRIVATE
     src/RcAboutbox.cpp
     src/RcExtraAflossingen.cpp
     src/RcHypotheekDialog.cpp

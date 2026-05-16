@@ -3,7 +3,7 @@
 
 #include "wxBase/RcAboutbox.h"
 
-namespace wxUI {
+namespace wxUi {
 
 class wxAboutBox: public RcAboutbox
 {

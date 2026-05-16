@@ -1,7 +1,7 @@
 
 #include "wxAboutbox.h"
 
-namespace wxUI {
+namespace wxUi {
 
 wxAboutBox::wxAboutBox(wxWindow* parent)
     : RcAboutbox(parent)

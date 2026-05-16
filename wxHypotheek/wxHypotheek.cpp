@@ -16,7 +16,7 @@ wxHypotheek::~wxHypotheek()
 
 bool wxHypotheek::OnInit()
 {
-    m_frame = new wxHypotheekFrame;
+    m_frame = new wxUi::wxHypotheekFrame;
     m_frame->Show();
     return true;                    // exit app afterwards
 }

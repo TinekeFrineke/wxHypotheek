@@ -3,21 +3,22 @@
 
 #include <wx/notebook.h>
 
-#include "wxBase/RcExtraAflossingen.h"
-#include "wxBase/RcInvoerDialog.h"
-#include "wxBase/RcLastenNatasjaDialog.h"
-#include "wxBase/RcOverviewDialog.h"
+#include "wxExtraAflossingen.h"
+#include "wxInvoerDialog.h"
+#include "wxLastenNatasjaDialog.h"
+#include "wxOverviewDialog.h"
 
+namespace wxUi {
 
 wxHypotheekFrame::wxHypotheekFrame()
     : wxFrame(nullptr, wxID_ANY, "My App")
 {
     auto* notebook = new wxNotebook(this, wxID_ANY);
 
-    auto* tab1 = new RcInvoerDialog(notebook);
-    auto* tab2 = new RcLastenNatasjaDialog(notebook);
-    auto* tab3 = new RcExtraAflossingen(notebook);
-    auto* tab4 = new RcOverviewDialog(notebook);
+    auto* tab1 = new wxInvoerDialog(notebook);
+    auto* tab2 = new wxLastenNatasjaDialog(notebook);
+    auto* tab3 = new wxExtraAflossingen(notebook);
+    auto* tab4 = new wxOverviewDialog(notebook);
 
     notebook->AddPage(tab1, "Invoer");
     notebook->AddPage(tab2, "Lasten Natasja");
@@ -31,3 +32,5 @@ wxHypotheekFrame::wxHypotheekFrame()
     SetSize(800, 600);   // or your converted size
     Layout();
 }
+
+} // namespace wxUI
