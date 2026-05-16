@@ -17,4 +17,7 @@ target_link_libraries(wxHypotheek PRIVATE
     wx::core
     wx::base
     wxUi
-    wxBase)
+    wxBase
+    $<$<CONFIG:Debug>:C:/Projects/Combined/utilities/bin/vs2022/x64/Debug/Utilities.lib>
+    $<$<CONFIG:Release>:C:/Projects/Combined/utilities/bin/vs2022/x64/Release/Utilities.lib>
+)
